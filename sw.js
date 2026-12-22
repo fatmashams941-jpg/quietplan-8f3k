@@ -1,4 +1,4 @@
-var CACHE = 'plan2027-v2';
+var CACHE = 'plan2027-v3';
 var ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', function (event) {

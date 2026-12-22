@@ -208,6 +208,46 @@ input:focus,textarea:focus{outline:none;border-color:rgba(115,168,154,.75);box-s
 .empty .eb:active{transform:scale(.96)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* v3: tickable steps, own tasks, settings */
+.step[data-step]{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s ease}
+.step[data-step]:active{opacity:.65}
+.step[data-step]:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:8px}
+.step .num{display:inline-flex;align-items:center;justify-content:center}
+.step.done .num{background:var(--teal-ink);border-color:var(--teal-ink);color:#fff}
+.step .num .ck{width:13px;height:13px;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.step.done .st{color:var(--ink3);text-decoration:line-through;text-decoration-color:rgba(138,131,128,.45);text-decoration-thickness:1px}
+.step.done .sd{color:var(--ink3);opacity:.85}
+.sbar{display:flex;align-items:center;gap:12px;margin:18px 0 0}
+.strack{flex:1;height:6px;border-radius:99px;background:var(--hair2);overflow:hidden}
+.strack span{display:block;height:100%;background:var(--teal-ink);border-radius:99px;transition:width .3s ease}
+.scount{margin:0;font-size:13px;color:var(--ink2);white-space:nowrap}
+.scount strong{color:var(--ink);font-weight:700}
+.addtask{margin-top:14px;padding:14px;border:1px dashed var(--hair);border-radius:var(--r2);background:rgba(255,253,251,.55)}
+.addtask label{display:block;margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.addrow{display:flex;gap:8px;align-items:center}
+.addrow input{flex:1;min-width:0}
+.addrow .btn{flex:0 0 auto;white-space:nowrap}
+.task .del{margin-top:2px;padding:0;background:none;border:0;font-family:inherit;font-size:12.5px;color:var(--ink3);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.set{margin-top:var(--s6);border-top:1px solid var(--hair);padding-top:var(--s5)}
+.set summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer;padding:4px 0;font-size:14px;font-weight:600;color:var(--ink2)}
+.set summary::-webkit-details-marker{display:none}
+.set summary .chev{width:9px;height:9px;margin:0 2px 4px 0;border-right:1.6px solid var(--ink3);border-bottom:1.6px solid var(--ink3);transform:rotate(45deg);transition:transform .2s ease}
+.set[open] summary .chev{transform:rotate(225deg);margin-bottom:-2px}
+.setbody{margin-top:6px}
+.setrow{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;padding:14px 0;border-top:1px solid var(--hair2)}
+.setrow:first-child{border-top:0}
+.sh{margin:0;font-size:14.5px;font-weight:600;color:var(--ink)}
+.sx{margin:5px 0 0;font-size:13px;line-height:1.7;color:var(--ink2)}
+.btn.ghost{background:transparent;border:1px solid var(--hair);color:var(--ink);flex:0 0 auto}
+.btn.danger{background:transparent;border:1px solid rgba(168,80,63,.35);color:#a8503f;flex:0 0 auto}
+.filebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.filebtn input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.passgrid{display:grid;gap:8px;margin:4px 0 12px}
+.impcard{margin:10px 0 0;padding:14px;border:1px solid var(--hair);border-radius:var(--r2);background:var(--card);box-shadow:var(--sh1)}
+.lk-f{margin-top:14px;background:none;border:0;padding:4px;font-family:inherit;font-size:13px;color:var(--ink3);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.strack span{transition:none}.set summary .chev .ic{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -231,12 +271,14 @@ input:focus,textarea:focus{outline:none;border-color:rgba(115,168,154,.75);box-s
     <input id="lk-in" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="الكود">
     <button class="lk-b" id="lk-go" type="button">افتحي</button>
     <p class="lk-e" id="lk-err"></p>
+    <button class="lk-f" id="lk-forgot" type="button">نسيتي الكود؟</button>
   </div>
 </div>
 <script>
 (function(){
   var KEY='plan2027.unlocked.v1';
   var T=2088324432;
+  try{ var sv=JSON.parse(localStorage.getItem('plan2027.pass.v1')); if(sv) T=sv; }catch(e){}
   function h(s){var x=5381;for(var i=0;i<s.length;i++){x=((x*33)+s.charCodeAt(i))>>>0;}return x;}
   var lock=document.getElementById('lock'), inp=document.getElementById('lk-in'),
       err=document.getElementById('lk-err'), go=document.getElementById('lk-go');
@@ -263,6 +305,13 @@ input:focus,textarea:focus{outline:none;border-color:rgba(115,168,154,.75);box-s
   });
   inp.addEventListener('keydown',function(e){if(e.key==='Enter'){tryIt();}});
   go.addEventListener('click',tryIt);
+  var fg=document.getElementById('lk-forgot'), fgOn=false;
+  if(fg){fg.addEventListener('click',function(){
+    if(!fgOn){ fgOn=true; err.textContent='الكود مش هيتفتح. لو دوسيتي تاني، كل حاجة على التليفون هتتمسح.'; fg.textContent='امسحي كل حاجة وابدئي من جديد'; setTimeout(function(){fgOn=false;fg.textContent='نسيتي الكود؟';},6000); return; }
+    var kill=[]; for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i); if(k.indexOf('plan2027.')===0) kill.push(k);}
+    for(var j=0;j<kill.length;j++){try{localStorage.removeItem(kill[j]);}catch(e){}}
+    location.reload();
+  });}
   setTimeout(function(){try{inp.focus();}catch(e){}},120);
 })();
 </script>
@@ -284,6 +333,10 @@ const load = (k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v||f
 const save = (k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const TICKS = load('plan2027.ticks.v1',{});
 const PREF = load('plan2027.prefs.v1',{income:'free',runway:''});
+const STEPS = load('plan2027.steps.v1',{});
+const MY = load('plan2027.mytasks.v1',{});
+const hash4 = s => { let x=5381; for(let i=0;i<s.length;i++){ x=((x*33)+s.charCodeAt(i))>>>0; } return x; };
+const PASS = load('plan2027.pass.v1',null);
 
 const quranAt = i => {
   if (i < 0) return null;
@@ -331,7 +384,8 @@ const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function home(){
   const today=new Date(), key=iso(today), before=dayIndex(today)<0;
-  const tasks = before ? DATA.decemberTasks.map((s,i)=>['dec-'+i,s.t,s.d||'','ديسمبر']) : dayTasks(today);
+  const mine = (MY[key]||[]).map(m=>['my:'+m.id,m.t,'','مهمتك']);
+  const tasks = (before ? DATA.decemberTasks.map((s,i)=>['dec-'+i,s.t,s.d||'','ديسمبر']) : dayTasks(today)).concat(mine);
   const done = TICKS[key]||[];
   const count = tasks.filter(t=>done.includes(t[0])).length;
   const first = tasks.find(t=>!done.includes(t[0]));
@@ -341,22 +395,28 @@ function home(){
   html+='<div class="progress">'+ring(count,tasks.length)+'<div><p class="count"><strong>'+ar(count)+'</strong> من '+ar(tasks.length)+'</p><p class="note">'+(count===tasks.length?'خلصتي يومك. ده اللي بيكبر، مش اليوم الكبير.':(streak>1?ar(streak)+' أيام على التوالي':'ابدئي بحاجة واحدة، والباقي بيمشي'))+'</p><span class="chip">'+phaseOf(today).t+'</span></div></div>';
   html+='<ul class="tasks">';
   tasks.forEach(t=>{
-    const on=done.includes(t[0]), nx=first&&first[0]===t[0];
-    html+='<li class="task'+(on?' done':'')+(nx?' next':'')+'"><button class="check" data-task="'+t[0]+'" aria-pressed="'+on+'" aria-label="'+esc(t[1])+'"><span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></button><div><p class="t">'+esc(t[1])+'</p><p class="d">'+esc(t[2])+'</p><p class="m">'+esc(t[3])+(nx?' · ابدئي بده':'')+'</p></div></li>';
+    const on=done.includes(t[0]), nx=first&&first[0]===t[0], isMine=t[0].indexOf('my:')===0;
+    html+='<li class="task'+(on?' done':'')+(nx?' next':'')+'"><button class="check" data-task="'+t[0]+'" aria-pressed="'+on+'" aria-label="'+esc(t[1])+'"><span><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg></span></button><div><p class="t">'+esc(t[1])+'</p>'+(t[2]?'<p class="d">'+esc(t[2])+'</p>':'')+(t[3]?'<p class="m">'+esc(t[3])+(nx?' · ابدئي بده':'')+'</p>':'')+(isMine?'<button class="del" type="button" data-deltask="'+t[0].slice(3)+'">امسحي</button>':'')+'</div></li>';
   });
   html+='</ul>';
+  html+='<div class="addtask"><label for="newtask">حاجة زيادة النهارده</label><div class="addrow"><input id="newtask" maxlength="90" placeholder="مثلاً: أرد على مريم" aria-label="مهمة جديدة"><button class="btn" type="button" data-addtask="1">زوّدي</button></div></div>';
   html+=logBox('journal','يومياتك','اكتبي اللي عملتيه النهارده، ولو سطرين. بيتحفظ على التليفون، وترجعي تقريه بعدين.','النهارده عملت...','سطر مسجل',false);
   html+='<section><h2>تذكيرات النهارده</h2><ul class="rem"><li><b>بعد الفجر</b><span>ورد القرآن والأذكار</span></li><li><b>الصبح بدري</b><span>خطوة الدخل</span></li><li><b>بعد الضهر</b><span>الإنجليزي</span></li><li><b>بالليل</b><span>فيتاميناتك واكتبي يومياتك</span></li></ul><p class="note2">التذكيرات دي بتظهر لما تفتحي الصفحة. لو عايزة تنبيه على التليفون، قوليلي في الشات وأنا أظبطه.</p></section>';
+  html+=settingsBox();
   return html;
 }
 
 function track(id){
   const t = DATA.tracks.find(x=>x.id===id); if(!t) return '';
+  const allKeys=[]; t.ninety.forEach((s,i)=>allKeys.push(id+':n:'+i));
+  t.sections.forEach((s,si)=>s.steps.forEach((x,i)=>allKeys.push(id+':s'+si+':'+i)));
+  const doneSteps=allKeys.filter(k=>STEPS[k]).length;
   let html='<p class="kicker">'+esc(t.kicker)+'</p><h1>'+esc(t.name)+'</h1><p class="lead">'+esc(t.intro)+'</p>';
   if (id==='work') html+=picks()+runway();
-  html+='<section><h2>أول ٩٠ يوم</h2><p class="sub">يناير لـ مارس. الأساس اللي الباقي كله مبني عليه.</p>'+steps(t.ninety)+'</section>';
-  t.sections.forEach(s=>{
-    html+='<section><h2>'+esc(s.title)+'</h2>'+(s.lead?'<p class="sub">'+esc(s.lead)+'</p>':'')+steps(s.steps)+(s.note?'<p class="note2">'+esc(s.note)+'</p>':'')+'</section>';
+  html+=stepBar(doneSteps,allKeys.length);
+  html+='<section><h2>أول ٩٠ يوم</h2><p class="sub">يناير لـ مارس. الأساس اللي الباقي كله مبني عليه.</p>'+steps(t.ninety,id+':n')+'</section>';
+  t.sections.forEach((s,si)=>{
+    html+='<section><h2>'+esc(s.title)+'</h2>'+(s.lead?'<p class="sub">'+esc(s.lead)+'</p>':'')+steps(s.steps,id+':s'+si)+(s.note?'<p class="note2">'+esc(s.note)+'</p>':'')+'</section>';
   });
   html+='<section><h2>السنة في ٣ مراحل</h2><ul class="phases">'+t.phases.map(p=>'<li class="phase"><p class="when">'+esc(p.when)+'</p><p class="pt">'+esc(p.title)+'</p><p class="px">'+esc(p.text)+'</p></li>').join('')+'</ul></section>';
   html+='<section><h2>إيقاع الأسبوع</h2><ul class="week">'+t.week.map(r=>'<li><b>'+esc(r.d)+'</b><span>'+esc(r.t)+'</span></li>').join('')+'</ul></section>';
@@ -366,8 +426,16 @@ function track(id){
   if (id==='self') html+=logBox('brave','لوج المواقف الجريئة','كل مرة تعملي حاجة كنتي خايفة منها، سجّليها هنا في سطر. العدد هو مقياس الثقة.','طلبت اجتماع لوحدي...','موقف',false);
   return html;
 }
-function steps(list){
-  return '<ol class="steps">'+list.map((s,i)=>'<li class="step"><span class="num">'+ar(i+1)+'</span><div><p class="st">'+esc(s.t)+'</p>'+(s.d?'<p class="sd">'+esc(s.d)+'</p>':'')+'</div></li>').join('')+'</ol>';
+function steps(list,prefix){
+  prefix=prefix||'x';
+  return '<ol class="steps">'+list.map((s,i)=>{
+    const k=prefix+':'+i, on=!!STEPS[k];
+    return '<li class="step'+(on?' done':'')+'" data-step="'+k+'" role="button" tabindex="0" aria-pressed="'+on+'"><span class="num">'+(on?'<svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>':ar(i+1))+'</span><div><p class="st">'+esc(s.t)+'</p>'+(s.d?'<p class="sd">'+esc(s.d)+'</p>':'')+'</div></li>';
+  }).join('')+'</ol>';
+}
+function stepBar(d,total){
+  const p=total?Math.round(d/total*100):0;
+  return '<div class="sbar"><div class="strack"><span style="width:'+p+'%"></span></div><p class="scount">خلصتي <strong>'+ar(d)+'</strong> من '+ar(total)+' خطوة</p></div>';
 }
 function picks(){
   const o=[['free','شغل حر'],['both','شغل حر ووظيفة'],['job','وظيفة']];
@@ -390,6 +458,87 @@ function visionPage(){
 function journalPage(){
   return '<p class="kicker">دفترك</p><h1>يومياتي</h1><p class="lead">كل يوم بتكتبي سطر، وكل سطر بيتحفظ. بعد شهور هتقرأي من هنا وتعرفي إنتي كنتي فين.</p>'+logBox('journal','اكتبي النهارده','تاريخ النهارده '+pretty(iso(new Date()))+'. مش لازم جمل كاملة.','النهارده...','سطر مسجل',true);
 }
+function settingsBox(){
+  return '<details class="set"><summary><span>الإعدادات</span><span class="chev" aria-hidden="true"></span></summary><div class="setbody">'
+  +'<div class="setrow"><div><p class="sh">نسخة من بياناتك</p><p class="sx">كل حاجة بتتحفظ على تليفونك. نزّلي ملف واحتفظي بيه، ولو غيّرتي تليفون رجعيه من هنا. الكود مش داخل في النسخة.</p></div><button class="btn ghost" type="button" data-export="1">نزّلي نسخة</button></div>'
+  +'<div class="setrow"><div><p class="sh">رجّعي نسخة</p><p class="sx">اختاري ملف النسخة اللي نزّلتيها قبل كده.</p></div><label class="btn ghost filebtn">اختاري ملف<input type="file" accept="application/json,.json" id="importfile"></label></div>'
+  +'<p class="sx" id="imp-msg"></p><div id="imp-confirm"></div>'
+  +'<div class="setrow"><div><p class="sh">كود التطبيق</p><p class="sx">غيّري الأربع أرقام. هتحتاجي الكود الحالي.</p></div></div>'
+  +'<div class="passgrid"><input id="p-old" type="password" inputmode="numeric" maxlength="4" placeholder="الكود الحالي" aria-label="الكود الحالي"><input id="p-new" type="password" inputmode="numeric" maxlength="4" placeholder="كود جديد" aria-label="كود جديد"><input id="p-new2" type="password" inputmode="numeric" maxlength="4" placeholder="الكود الجديد تاني" aria-label="تأكيد الكود الجديد"></div>'
+  +'<div class="row"><button class="btn" type="button" data-setpass="1">غيّري الكود</button><span class="status" id="pst"></span></div>'
+  +'<div class="setrow danger"><div><p class="sh">امسحي كل حاجة</p><p class="sx">التكات والخطوات واللوج. مفيش رجوع بعدها غير من نسخة نزّلتيها.</p></div><button class="btn danger" type="button" data-reset="1">امسحي</button></div>'
+  +'</div></details>';
+}
+function exportData(){
+  const out={app:'plan2027',v:1,at:new Date().toISOString(),data:{}};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k.indexOf('plan2027.')===0 && k!=='plan2027.unlocked.v1' && k!=='plan2027.pass.v1'){ out.data[k]=localStorage.getItem(k); }
+  }
+  const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='plan2027-'+iso(new Date())+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ try{URL.revokeObjectURL(a.href);}catch(e){} a.remove(); },1500);
+  const m=document.getElementById('imp-msg'); if(m) m.textContent='الملف اتنزّل في التنزيلات.';
+}
+let PENDING=null;
+function readImport(file){
+  const msg=document.getElementById('imp-msg'), box=document.getElementById('imp-confirm');
+  const fr=new FileReader();
+  fr.onload=()=>{
+    try{
+      const j=JSON.parse(String(fr.result));
+      if(!j||!j.data||typeof j.data!=='object') throw 0;
+      const keys=Object.keys(j.data).filter(k=>k.indexOf('plan2027.')===0 && k!=='plan2027.unlocked.v1' && k!=='plan2027.pass.v1' && typeof j.data[k]==='string');
+      if(!keys.length) throw 0;
+      let ticks=0,logs=0;
+      try{ const t=JSON.parse(j.data['plan2027.ticks.v1']||'{}'); Object.keys(t).forEach(d=>{ if(Array.isArray(t[d])) ticks+=t[d].length; }); }catch(e){}
+      Object.keys(j.data).forEach(k=>{ if(k.indexOf('plan2027.log.')===0){ try{ const a=JSON.parse(j.data[k]); if(Array.isArray(a)) logs+=a.length; }catch(e){} } });
+      PENDING={keys,data:j.data};
+      if(msg) msg.textContent='';
+      box.innerHTML='<div class="impcard"><p class="sh">الملف فيه '+ar(ticks)+' تكة و'+ar(logs)+' سطر مسجل.</p><p class="sx">لو رجّعتي النسخة دي، البيانات اللي على التليفون دلوقتي هتتغيّر باللي في الملف.</p><div class="row"><button class="btn" type="button" data-doimport="1">رجّعي النسخة دي</button><button class="btn ghost" type="button" data-cancelimport="1">إلغاء</button></div></div>';
+    }catch(e){
+      PENDING=null; box.innerHTML='';
+      if(msg) msg.textContent='الملف ده مش نسخة من التطبيق.';
+    }
+  };
+  fr.readAsText(file);
+}
+function doImport(){
+  if(!PENDING) return;
+  PENDING.keys.forEach(k=>{ try{ localStorage.setItem(k,PENDING.data[k]); }catch(e){} });
+  location.reload();
+}
+function setPass(){
+  const o=(document.getElementById('p-old').value||'').replace(/[^0-9]/g,'');
+  const n1=(document.getElementById('p-new').value||'').replace(/[^0-9]/g,'');
+  const n2=(document.getElementById('p-new2').value||'').replace(/[^0-9]/g,'');
+  const st=document.getElementById('pst');
+  const cur=PASS||2088324432;
+  if(o.length!==4){ st.textContent='اكتبي الكود الحالي ٤ أرقام.'; return; }
+  if(hash4(o)!==cur){ st.textContent='الكود الحالي مش صح.'; return; }
+  if(n1.length!==4){ st.textContent='الكود الجديد ٤ أرقام.'; return; }
+  if(n1!==n2){ st.textContent='الكودين الجداد مش زي بعض.'; return; }
+  save('plan2027.pass.v1',hash4(n1));
+  ['p-old','p-new','p-new2'].forEach(i=>{const el=document.getElementById(i); if(el) el.value='';});
+  st.textContent='اتغيّر. هتستخدميه المرة الجاية.';
+}
+let RESETPEND=false;
+function resetAll(){
+  const b=document.querySelector('[data-reset]');
+  if(!RESETPEND){
+    RESETPEND=true;
+    if(b) b.textContent='أكدي المسح';
+    const m=document.getElementById('imp-msg'); if(m) m.textContent='دوسي تاني لو متأكدة.';
+    setTimeout(()=>{ RESETPEND=false; const b2=document.querySelector('[data-reset]'); if(b2) b2.textContent='امسحي'; },6000);
+    return;
+  }
+  const kill=[];
+  for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.indexOf('plan2027.')===0) kill.push(k); }
+  kill.forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} });
+  location.reload();
+}
 const TABS=[['#/','النهارده','sun'],['#/work','الشغل','briefcase'],['#/lang','اللغات','globe'],['#/health','صحتي','heart'],['#/self','نفسي','spark'],['#/deen','ربّنا','moon'],['#/family','أهلي','home'],['#/vision','فينجن','image'],['#/journal','يومياتي','book']];
 function render(){
   const route=(location.hash||'#/').replace('#','')||'/';
@@ -411,6 +560,22 @@ document.addEventListener('click',e=>{
   if(f){const ta=document.getElementById(f.dataset.focus);if(ta){ta.focus();try{ta.scrollIntoView({block:'center',behavior:'smooth'});}catch(err){ta.scrollIntoView();}}return;}
   const t=e.target.closest('[data-task]');
   if(t){const key=iso(new Date());const l=TICKS[key]||[];TICKS[key]=l.includes(t.dataset.task)?l.filter(x=>x!==t.dataset.task):l.concat(t.dataset.task);save('plan2027.ticks.v1',TICKS);render();return;}
+  const st=e.target.closest('[data-step]');
+  if(st){const k=st.dataset.step;if(STEPS[k]){delete STEPS[k];}else{STEPS[k]=1;}save('plan2027.steps.v1',STEPS);render();return;}
+  const ad=e.target.closest('[data-addtask]');
+  if(ad){const el=document.getElementById('newtask');const v=(el&&el.value||'').trim();if(!v){if(el)el.focus();return;}const key=iso(new Date());MY[key]=(MY[key]||[]).concat({id:Date.now().toString(36),t:v});save('plan2027.mytasks.v1',MY);render();return;}
+  const dl=e.target.closest('[data-deltask]');
+  if(dl){const key=iso(new Date());MY[key]=(MY[key]||[]).filter(m=>m.id!==dl.dataset.deltask);if(!MY[key].length) delete MY[key];save('plan2027.mytasks.v1',MY);render();return;}
+  const ex=e.target.closest('[data-export]');
+  if(ex){exportData();return;}
+  const di=e.target.closest('[data-doimport]');
+  if(di){doImport();return;}
+  const ci=e.target.closest('[data-cancelimport]');
+  if(ci){PENDING=null;document.getElementById('imp-confirm').innerHTML='';return;}
+  const sp=e.target.closest('[data-setpass]');
+  if(sp){setPass();return;}
+  const rs=e.target.closest('[data-reset]');
+  if(rs){resetAll();return;}
   const p=e.target.closest('[data-pick]');
   if(p){PREF.income=p.dataset.pick;save('plan2027.prefs.v1',PREF);render();return;}
   const b=e.target.closest('[data-log]');
@@ -418,6 +583,13 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='runway'){PREF.runway=e.target.value;save('plan2027.prefs.v1',PREF);}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='newtask'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-addtask]');if(b)b.click();}
+  if(e.target.hasAttribute&&e.target.hasAttribute('data-step')&&(e.key===' '||e.key==='Enter')){e.preventDefault();e.target.click();}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='importfile'&&e.target.files&&e.target.files[0]){readImport(e.target.files[0]);}
 });
 window.addEventListener('hashchange',render);
 render();
