@@ -336,6 +336,28 @@ html[dir=ltr] .sw span{right:auto;left:3px}
 html[dir=ltr] .sw.on span{transform:translateX(19px)}
 </style>
 <script>try{var _l=JSON.parse(localStorage.getItem('plan2027.lang.v1'));if(_l!=='ar'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
+<style>
+#updbar{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;padding:10px 16px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--teal-ink);font-family:inherit;font-size:13.5px;font-weight:600;box-shadow:var(--sh2);cursor:pointer;white-space:nowrap;animation:updin .25s ease both}
+@keyframes updin{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce){#updbar{animation:none}}
+</style>
+<style>
+.instwrap{position:fixed;inset:0;z-index:95}
+.instbd{position:absolute;inset:0;background:rgba(28,24,22,.38);opacity:0;transition:opacity .22s ease}
+.instwrap.on .instbd{opacity:1}
+.instcard{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));padding:20px 18px 16px;border-radius:22px;background:var(--card);box-shadow:0 12px 40px rgba(37,31,33,.18);transform:translateY(14px);opacity:0;transition:transform .26s cubic-bezier(.2,.8,.25,1),opacity .26s ease}
+.instwrap.on .instcard{transform:none;opacity:1}
+.instt{margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.instd{margin:6px 0 16px;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.inststep{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hair2)}
+.instic{flex:0 0 40px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--tealwash);color:var(--teal-ink)}
+.instic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.insth{margin:0;font-size:14.5px;font-weight:600}
+.instx{margin:2px 0 0;font-size:12.5px;color:var(--ink2)}
+.instb{width:100%;margin-top:14px}
+@media (prefers-color-scheme:dark){.instcard{background:#211d1a}}
+@media (prefers-reduced-motion:reduce){.instcard,.instbd{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
@@ -424,6 +446,8 @@ const EN = {"النهارده": "Today", "الخطة": "Plan", "يومياتي":
 let LANG = load('plan2027.lang.v1','en'); if(LANG!=='ar'&&LANG!=='en') LANG='en';
 Object.assign(EN, {"الإعدادات": "Settings", "التطبيق بيفتح بنفس اللغة اللي تسيبيها.": "The app opens in the language you leave it in.", "خطة ٢٠٢٧": "Plan 2027", "ديسمبر · ابدئي بده": "December · start here", "شغل حر: ٣ رسائل": "Freelance: 3 messages", "٣ ستورات من اللستة، رسالة لكل واحد فيها حاجة عن شغله": "Three stores from the list, one message each, with something about their own work in it", "٣ ستورات جداد، ورسالة قصيرة فيها خدمتك وسعرك": "Three new stores, and a short message with your service and your price", "٣ ستورات، وواحدة منهم ستور بتعرفيه": "Three stores, one of them a store you know", "متابعة الردود": "Follow up on replies", "ردّي على أي رد، وابعتي متابعة لأي حد عدّى عليه ٤ أيام": "Answer any reply, and follow up with anyone who has gone quiet for 4 days", "٣ ستورات، وجرّبي نوع ستور مختلف": "Three stores, and try a different kind of store", "عرض سعر واحد": "One price offer", "عرض واضح: الخدمة، المدة، واللي مش داخل فيه": "A clear offer: the service, the time, and what is not included", "مراجعة الأسبوع": "The week in review", "كام رسالة، كام رد، وإيه اللي هتغيريه": "How many messages, how many replies, and what you will change", "٣ ستورات من اللستة": "Three stores from the list", "تقديم على وظيفة": "Apply for a job", "وظيفة واحدة كخط أمان": "One job, as a safety line", "٣ ستورات، وواحدة منهم بتعرفيها": "Three stores, one of them one you know", "متابعة": "Follow up", "ردّي على أي رد، وابعتي متابعة بعد ٤ أيام": "Answer any reply, and follow up after 4 days", "٣ ستورات، وجرّبي نوع مختلف": "Three stores, and try a different kind", "كام رسالة وتقديم، وكام رد": "How many messages and applications, how many replies", "وظيفة واحدة من اللي جمعناها": "One job from the ones we collected", "وظيفة واحدة، والسوق القريب الأول": "One job, the nearby market first", "وظيفة واحدة، وعدّلي الـCV لو محتاج": "One job, and fix the CV if it needs it", "وظيفة واحدة، واقري وصفها كويس": "One job, and read its description properly", "تحضير إنترفيو": "Interview prep", "٣ قصص من شغلك: المشكلة، اللي عملتيه، النتيجة": "Three stories from your work: the problem, what you did, the result", "كام تقديم، كام رد": "How many applications, how many replies", "إنجليزي: كلام لوحدك": "English: speaking alone", "١٥ دقيقة كلام بصوت عالي عن يومك، و١٥ سمع": "15 minutes speaking out loud about your day, and 15 listening", "إنجليزي: كلام وكلمات": "English: speaking and words", "١٥ دقيقة كلام، و١٠ كلمات شغل بجملها": "15 minutes speaking, and 10 work words in sentences", "إنجليزي: سمع": "English: listening", "١٥ دقيقة بودكاست شغل، و١٠ كلمات جديدة": "15 minutes of a work podcast, and 10 new words", "إنجليزي: محادثة كاملة": "English: a full conversation", "محادثة كاملة مع حد، أو تسجيل طويل لوحدك": "A full conversation with someone, or a long recording alone", "إنجليزي: كلام وإيميل": "English: speaking and an email", "١٥ دقيقة كلام، وإيميل شغل حقيقي": "15 minutes speaking, and a real work email", "إنجليزي: كلام وسمع": "English: speaking and listening", "١٥ كلام، و١٥ سمع": "15 speaking, 15 listening", "محادثة كاملة، والتصحيح في الآخر": "A full conversation, with corrections at the end", "الجيم": "The gym", "٤٥ دقيقة: تسخين ٥، مقاومة ٢٥، مشي ١٠": "45 minutes: 5 warm-up, 25 weights, 10 walking", "قبل الشغل أو بعد العصر": "Before work or after the afternoon", "حاجة خارج منطقة الراحة": "Something outside the comfort zone", "حاجة صغيرة كنتي خايفة تعمليها. سجّليها في تاب نفسي": "Something small you were afraid to do. Log it on the Me screen", "أي وقت": "Any time", "قعدة مع أهلك": "Time with your family", "من غير موبايل، ولو نص ساعة": "No phones, even half an hour", "بعد الصلاة": "After the prayer", "ألماني ١٥ دقيقة": "15 minutes of German", "اسمعي ٥ دقايق، كرري بصوت عالي، اكتبي ٣ جمل": "Listen for 5 minutes, repeat out loud, write 3 sentences", "مشي ٢٠ دقيقة": "A 20-minute walk", "بره البيت، ولو حوالين البيت": "Outside, even around the house", "بعد العصر": "After the afternoon", "قراءة ١٥ دقيقة": "15 minutes of reading", "ورق مش موبايل، قبل النوم": "Paper not phone, before bed", "بالليل": "At night", "وردك مع ربنا": "Your time with God", "بعد الفجر": "After dawn", "الصلوات الخمس والأذكار": "The five prayers and the adhkar", "في وقتها، وأذكار الصبح والمساء": "On time, and the morning and evening adhkar", "طول اليوم": "All day", "الصبح بدري": "Early morning", "بعد الضهر": "Afternoon", "فيتاميناتك": "Your vitamins", "الجرعة اللي الدكتور حددها، ومعاها أكل": "The dose your doctor set, with food", "بعد وجبة": "After a meal", "بيتك الهادي": "A calm home", "تروحي وتيجي لوحدك": "Going and coming on your own", "جسمك بيقوى شوية كل أسبوع": "Your body a little stronger each week", "سفرة أهلك، والقعدة اللي بتفضلي": "Your family's table, and the sitting that stays", "شغلك، ومكتبك، واسمك على الشغل": "Your work, your desk, your name on it", "صفحة كل يوم، وصوتك وإنتي بتقراي": "A page a day, and your voice reading it", "لغة جديدة، وباب بيتفتح": "A new language, and a door opening", "اسمعي من غير ما تقاطعي": "Listen without interrupting", "اسمعي من غير ما تقدمي حلول. أحيانًا ده كل اللي محتاجينه.": "Listen without offering solutions. Sometimes that is all they need."});
 Object.assign(EN, {"الكود بتاعك":"Your passcode"});
+Object.assign(EN, {"نسخة جديدة · اضغطي للتحديث":"New version · tap to update"});
+Object.assign(EN, {"ثبّتيها على الشاشة الرئيسية":"Install it on your Home Screen","التطبيق بيتثبت من سفاري، وبعد كده بيفتح من الأيقونة زي أي تطبيق.":"The app installs from Safari, then opens from its icon like any app.","زرار المشاركة":"The Share button","تحت في سفاري":"at the bottom in Safari","إضافة إلى الشاشة الرئيسية":"Add to Home Screen","اختاريها من اللستة":"choose it from the list","تمام":"Got it"});
 const ARD={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9'};
 const latin = v => String(v).replace(/[٠-٩]/g, d => ARD[d]);
 const T = v => { if(LANG==='ar') return v; const e=EN[v]; return e===undefined?v:e; };
@@ -636,7 +660,7 @@ async function enablePush(){
     if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64uToU8(PUSHCFG.key)});
     const time=((document.getElementById('ntime')||{}).value)||'08:00';
     const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Africa/Cairo';
-    const r=await fetch(PUSHCFG.url+'/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),time:time,tz:tz})});
+    const r=await fetch(PUSHCFG.url+'/subscribe',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),time:time,tz:tz,lang:LANG})});
     const j=await r.json();
     if(!j||!j.id) throw new Error('no id');
     save('plan2027.push.v1',{id:j.id,time:time,tz:tz});
@@ -660,7 +684,7 @@ async function savePushTime(v){
   const s2=load('plan2027.push.v1',null);
   if(!s2||!s2.id) return;
   s2.time=v; save('plan2027.push.v1',s2);
-  try{ await fetch(PUSHCFG.url+'/time',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:s2.id,time:v,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Africa/Cairo'})}); }catch(e){}
+  try{ await fetch(PUSHCFG.url+'/time',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:s2.id,time:v,lang:LANG,tz:(Intl.DateTimeFormat().resolvedOptions().timeZone)||'Africa/Cairo'})}); }catch(e){}
   setNState('الوقت اتظبط على '+v+'.');
 }
 function settingsPage(){
@@ -692,6 +716,24 @@ function settingsBox(){
   +'<div class="row"><button class="btn" type="button" data-setpass="1">غيّري الكود</button><span class="status" id="pst"></span></div>'
   +'<div class="setrow danger"><div><p class="sh">امسحي كل حاجة</p><p class="sx">التكات والخطوات واللوج. مفيش رجوع بعدها غير من نسخة نزّلتيها.</p></div><button class="btn danger" type="button" data-reset="1">امسحي</button></div>'
   +'</div></details>';
+}
+function installSeen(){ try{ return sessionStorage.getItem('plan2027.install.v1')==='1'; }catch(e){ return false; } }
+function markInstallSeen(){ try{ sessionStorage.setItem('plan2027.install.v1','1'); }catch(e){} }
+function closeInstall(){
+  const d=document.getElementById('instwrap'); if(!d) return;
+  d.classList.remove('on');
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); },220);
+  markInstallSeen();
+}
+function maybeInstall(){
+  if(!isIOS() || isStandalone() || installSeen()) return;
+  if(document.getElementById('instwrap')) return;
+  const d=document.createElement('div');
+  d.className='instwrap'; d.id='instwrap';
+  d.innerHTML='<div class="instbd" data-closeinstall="1"></div><div class="instcard" role="dialog" aria-modal="true"><p class="instt">ثبّتيها على الشاشة الرئيسية</p><p class="instd">التطبيق بيتثبت من سفاري، وبعد كده بيفتح من الأيقونة زي أي تطبيق.</p><div class="inststep"><span class="instic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11M8.5 6.5 12 3l3.5 3.5"/><path d="M7 10H5.5A1.5 1.5 0 0 0 4 11.5v8A1.5 1.5 0 0 0 5.5 21h13a1.5 1.5 0 0 0 1.5-1.5v-8A1.5 1.5 0 0 0 18.5 10H17"/></svg></span><div><p class="insth">زرار المشاركة</p><p class="instx">تحت في سفاري</p></div></div><div class="inststep"><span class="instic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><path d="M12 8.5v7M8.5 12h7"/></svg></span><div><p class="insth">إضافة إلى الشاشة الرئيسية</p><p class="instx">اختاريها من اللستة</p></div></div><button class="btn instb" type="button" data-closeinstall="1">تمام</button></div>';
+  document.body.appendChild(d);
+  try{ trEl(d); }catch(e){}
+  requestAnimationFrame(function(){ d.classList.add('on'); });
 }
 function openSheet(){
   const old=document.getElementById('sheetwrap'); if(old) old.remove();
@@ -816,6 +858,8 @@ document.addEventListener('click',e=>{
   if(sh){openSheet();return;}
   const cs=e.target.closest('[data-closesheet]');
   if(cs){closeSheet();return;}
+  const ci2=e.target.closest('[data-closeinstall]');
+  if(ci2){closeInstall();return;}
   const dl=e.target.closest('[data-deltask]');
   if(dl){const key=iso(new Date());MY[key]=(MY[key]||[]).filter(m=>m.id!==dl.dataset.deltask);if(!MY[key].length) delete MY[key];save('plan2027.mytasks.v1',MY);render();return;}
   const ex=e.target.closest('[data-export]');
@@ -827,7 +871,7 @@ document.addEventListener('click',e=>{
   const sp=e.target.closest('[data-setpass]');
   if(sp){setPass();return;}
   const lg=e.target.closest('[data-lang]');
-  if(lg){ const v=lg.dataset.lang; if(v!==LANG){ LANG=v; save('plan2027.lang.v1',v); applyDir(); render(); } return; }
+  if(lg){ const v=lg.dataset.lang; if(v!==LANG){ LANG=v; save('plan2027.lang.v1',v); applyDir(); render(); const ps=load('plan2027.push.v1',null); if(ps&&ps.id&&PUSHCFG.url){ try{fetch(PUSHCFG.url+'/time',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:ps.id,time:ps.time||'08:00',lang:v})});}catch(e){} } } return; }
   const pt=e.target.closest('[data-pushtoggle]');
   if(pt){const s2=load('plan2027.push.v1',null); if(s2&&s2.id){disablePush();}else{enablePush();} return;}
   const rs=e.target.closest('[data-reset]');
@@ -850,18 +894,33 @@ document.addEventListener('change',e=>{
 });
 window.addEventListener('hashchange',render);
 render();
+setTimeout(function(){ try{ maybeInstall(); }catch(e){} }, 900);
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  var swReloaded = false;
+  var hadController = !!navigator.serviceWorker.controller;
+  function showUpdateBar(){
+    if (document.getElementById('updbar')) return;
+    var b=document.createElement('button');
+    b.id='updbar'; b.type='button';
+    b.textContent='نسخة جديدة · اضغطي للتحديث';
+    document.body.appendChild(b);
+    try{ trEl(b); }catch(e){}
+    b.addEventListener('click', function(){ try{ location.reload(); }catch(e){} });
+  }
   navigator.serviceWorker.addEventListener('controllerchange', function () {
-    if (swReloaded) return;
-    swReloaded = true;
-    try { location.reload(); } catch (e) {}
+    if (!hadController) { hadController = true; return; }
+    showUpdateBar();
   });
+  function checkUpdate(){
+    try{
+      navigator.serviceWorker.getRegistration().then(function(r){ if(r&&r.update) r.update(); }).catch(function(){});
+    }catch(e){}
+  }
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () {});
+    navigator.serviceWorker.register('sw.js').then(function(){ setTimeout(checkUpdate,1500); }).catch(function () {});
   });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) checkUpdate(); });
 }
 </script>
 </body>
