@@ -1,4 +1,4 @@
-var CACHE = 'plan2027-v4';
+var CACHE = 'plan2027-v6';
 var ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', function (event) {
@@ -38,4 +38,25 @@ self.addEventListener('fetch', function (event) {
       });
     })
   );
+});
+
+self.addEventListener('push', function (event) {
+  var d = { title: 'خطة ٢٠٢٧', body: 'حاجة صغيرة النهارده.', url: './' };
+  try {
+    if (event.data) { var j = event.data.json(); if (j && typeof j === 'object') { d.title = j.title || d.title; d.body = j.body || d.body; d.url = j.url || d.url; } }
+  } catch (e) { try { d.body = event.data.text() || d.body; } catch (e2) {} }
+  event.waitUntil(self.registration.showNotification(d.title, {
+    body: d.body, icon: './icon-192.png', badge: './icon-192.png',
+    tag: 'plan2027-daily', renotify: false, data: { url: d.url }
+  }));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].url.indexOf(self.location.origin) === 0) { try { return list[i].focus(); } catch (e) {} }
+    }
+    return self.clients.openWindow((event.notification.data && event.notification.data.url) || './');
+  }));
 });
