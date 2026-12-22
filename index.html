@@ -602,7 +602,7 @@ function planPage(){
   const rows=AREAS.map(a=>{
     const t=DATA.tracks.find(x=>x.id===a[0]); if(!t) return '';
     const keys=areaKeys(a[0]), d=keys.filter(k=>STEPS[k]).length;
-    return '<a class="arow" href="#/area/'+a[0]+'"><span class="aic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+a[1]+'"/></svg></span><span class="atx"><span class="an">'+esc(t.name)+'</span><span class="as">'+esc(t.kicker)+'</span></span><span class="ap">'+ar(d)+' / '+ar(keys.length)+'</span><span class="chv" aria-hidden="true"></span></a>';
+    return '<a class="arow" href="#/area/'+a[0]+'"><span class="aic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-'+a[1]+'"/></svg></span><span class="atx"><span class="an">'+esc(t.name)+'</span><span class="as">'+esc(t.kicker)+'</span></span><span class="ap">'+ar(d)+' من '+ar(keys.length)+'</span><span class="chv" aria-hidden="true"></span></a>';
   }).join('');
   return '<p class="kicker">خطتك</p><h1>الخطة</h1><p class="lead">ستة اتجاهات. افتحي أي واحد وهتلاقي خطواته، وكل خطوة بتتعلّم لوحدها.</p><div class="alist">'+rows+'</div>';
 }
